@@ -39,6 +39,8 @@ Screenshot and video: [Tangerine for Mac](https://tangerineformac.com/), provide
 
 Peeler runs in the tray or menu bar. Results are saved beside the originals or in a folder you choose, with collision-safe names. Original files are never overwritten. You can also open the optional picker and conversion history window.
 
+<p align="center"><img src="docs/assets/peeler/converter-batch.gif" width="640" alt="Peeler converter window: a PNG, Markdown, SRT and CSV file queued as JPG, TXT, VTT and XLSX, then all four converted" /><br><sub>Real capture of the optional converter window on Linux: four mixed files queued, then converted beside their originals.</sub></p>
+
 ## What it can do
 
 | Area | Current scope |
