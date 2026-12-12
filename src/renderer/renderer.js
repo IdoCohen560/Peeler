@@ -31,7 +31,8 @@ function render() {
   $('#destination').disabled = busy; $('#destination-reset').disabled = busy; $('#destination-reset').hidden = !outputDirectory;
   $('#count').textContent = `${rows.length} ${rows.length === 1 ? 'file' : 'files'}`;
   const ready = rows.filter(file => file.target && !file.output).length;
-  $('#summary').textContent = busy ? 'Converting locally…' : rows.length ? `${rows.filter(file => file.output).length} converted · ${ready} ready` : 'No files selected';
+  const failed = rows.filter(file => file.error).length;
+  $('#summary').textContent = busy ? 'Converting locally…' : rows.length ? [`${rows.filter(file => file.output).length} converted`, failed && `${failed} failed`, ready - failed && `${ready - failed} ready`].filter(Boolean).join(' · ') : 'No files selected';
   $('#convert').disabled = busy || !ready; $('#convert').textContent = busy ? 'Converting…' : 'Convert files';
   $('#clear').disabled = busy || !rows.length; $('#choose').disabled = busy;
   $('#cancel').hidden = !busy;

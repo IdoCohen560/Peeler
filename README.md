@@ -262,6 +262,7 @@ Normal startup runs in the tray with no window. Use `npm run start:window` to op
 
 ```bash
 npm test
+npm run test:fixtures   # downloads the HEIC sample test:formats needs
 npm run test:formats
 npm run test:desktop
 npm run pack
