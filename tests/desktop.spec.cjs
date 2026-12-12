@@ -16,7 +16,9 @@ test('Quit Peeler button exits the entire background app', async ({}, testInfo) 
   let exited = false; app.once('close', () => { exited = true; });
   try {
     const page = await app.firstWindow(), closed = app.waitForEvent('close');
-    await page.getByRole('button', { name: 'Quit Peeler', exact: true }).click();
+    const quit = page.getByRole('button', { name: 'Quit Peeler', exact: true }); await expect(quit).toBeEnabled();
+    // Click after evaluate returns: the app exits mid-click, which Playwright's own click reports as a failure.
+    await quit.evaluate(button => setTimeout(() => button.click()));
     await closed;
   } finally { if (!exited) await app.close(); }
 });
