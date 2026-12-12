@@ -195,6 +195,7 @@ test('desktop imports, chooses formats, converts a batch and isolates the render
     await page.getByRole('button', { name: 'Convert files', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Show file' })).toHaveCount(2);
     await expect(page.locator('.file-state.error')).toContainText('unsupported image format');
+    await expect(page.locator('#summary')).toHaveText('2 converted · 1 failed');
     expect(await fs.readFile(path.join(directory, 'demo.txt'), 'utf8')).toBe('A real subtitle\n');
     expect((await require('sharp')(await fs.readFile(path.join(directory, 'photo.jpg'))).metadata()).format).toBe('jpeg');
     expect(await page.evaluate(() => typeof require)).toBe('undefined');
@@ -242,7 +243,7 @@ test('all ten categories convert through the desktop IPC and worker boundary', a
     await page.getByRole('button', { name: 'Convert files', exact: true }).click();
     await expectOutputs(page, 10, 120000);
     await expect(page.locator('.file-state.error')).toHaveCount(0);
-    await expect(page.locator('#summary')).toHaveText('10 converted · 0 ready');
+    await expect(page.locator('#summary')).toHaveText('10 converted');
     expect(await fs.readFile(path.join(directory, 'report.txt'), 'utf8')).toContain('Desktop PDF fixture');
     await page.screenshot({ path: testInfo.outputPath('all-ten-categories.png'), fullPage: true });
   } finally { await app.close(); await fs.rm(directory, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); }
