@@ -68,7 +68,8 @@ async function createBackground({ showConverter, configure, submit, cancel, quit
   async function apply(action) {
     if (!pending.length || typeof action?.value !== 'string' || !menu.choices.some(choice => choice.value === action.value) || action.mode !== menu.mode) throw new Error('Choose an available conversion.');
     const paths = pending; const mode = menu.mode; const value = action.value; hide();
-    if (mode === 'tools' && value === 'optimize-image') { await configure(paths); return true; }
+    // These tools need settings (size, crop box), so open the converter window to collect them.
+    if (mode === 'tools' && ['optimize-image', 'crop-image'].includes(value)) { await configure(paths); return true; }
     await submit(paths, { mode, value });
     return true;
   }

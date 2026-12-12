@@ -196,6 +196,8 @@ test('desktop imports, chooses formats, converts a batch and isolates the render
     await expect(page.getByRole('button', { name: 'Show file' })).toHaveCount(2);
     await expect(page.locator('.file-state.error')).toContainText('unsupported image format');
     await expect(page.locator('#summary')).toHaveText('2 converted · 1 failed');
+    await page.getByRole('button', { name: 'Output format for broken.png' }).click(); await page.getByRole('button', { name: 'WEBP', exact: true }).click();
+    await expect(page.locator('#summary')).toHaveText('2 converted · 1 ready');
     expect(await fs.readFile(path.join(directory, 'demo.txt'), 'utf8')).toBe('A real subtitle\n');
     expect((await require('sharp')(await fs.readFile(path.join(directory, 'photo.jpg'))).metadata()).format).toBe('jpeg');
     expect(await page.evaluate(() => typeof require)).toBe('undefined');

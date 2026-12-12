@@ -22,7 +22,7 @@ Convert files from a quick keyboard-driven menu. Your files stay on your device,
 
 ## Convert without breaking your flow
 
-Start dragging a file, tap **Left Shift**, choose a format, and drop. Use **Left Alt** for tools on Windows and Linux, or **Command** on macOS. Dropping a file alone never starts a conversion; you confirm the action in the menu.
+Start dragging a file, tap **Left Shift**, drop it on the wheel, then choose a format. Use **Left Alt** for tools on Windows and Linux, or **Command** on macOS. Dropping a file alone never starts a conversion; you confirm the action in the menu.
 
 ![Peeler drop then choose flow](docs/assets/drop-then-choose.png)
 
@@ -55,7 +55,7 @@ Formats and fidelity vary by conversion route. Some routes and advanced tools ar
 
 ### Explore the categories
 
-Choose a category to expand Peeler’s format and tools wheel previews, actions, and implementation status. The previews use Peeler’s own wheel component. In Tools previews, an asterisk marks a planned action that is not implemented. Only Images currently has dedicated file tools; all ten categories have format conversions. Peeler’s shortcuts vary by operating system:
+Choose a category to expand Peeler’s format and tools wheel previews, actions, and implementation status. The previews use Peeler’s own wheel component. In Tools previews, an asterisk marks a planned action that is not implemented. Images, Video, Audio, PDF and Archives have file tools today; all ten categories have format conversions. Peeler’s shortcuts vary by operating system:
 
 | Peeler platform | Drag + key | Opens | Availability |
 | --- | --- | --- | --- |
@@ -78,7 +78,7 @@ Start dragging a file, tap the listed key, and drop it onto the wheel to stage t
 
 **Tangerine actions:** Shift converts raster images to JPG, PNG, WebP, HEIC, TIFF, AVIF, BMP, or PDF (choices depend on the input). Command, for one image: Compress, Metadata, Edit Photo, Annotate, Add Background, Crop, Redact. For a selection: Compress, Metadata, Crop, Create PDF, Make a collage.
 
-**Peeler now:** Shift converts supported image inputs to available formats/PDF. Left Alt (Windows/Linux X11) or Command (macOS) opens image options or metadata removal. Resize, quality, and JPG/BMP background settings are available in conversion or a same-format edited copy; metadata removal re-encodes supported images.
+**Peeler now:** Shift converts supported image inputs to available formats/PDF. Left Alt (Windows/Linux X11) or Command (macOS) opens image options or metadata removal. Resize, quality, and JPG/BMP background settings are available in conversion or a same-format edited copy; metadata removal re-encodes supported images. **Crop image** takes pixel coordinates and saves a cropped copy.
 
 **Peeler planned:** Compress, Edit Metadata, Photo Adjust, Annotate, Background, Redact, Create PDF, and Collage; add a visual crop preview and aspect presets on top of the current coordinate-based Crop tool. [Details](docs/TOOL_PARITY_PLAN.md#images)
 
@@ -89,11 +89,11 @@ Start dragging a file, tap the listed key, and drop it onto the wheel to stage t
 
 ![Peeler Video format wheel](docs/assets/peeler/categories/video-formats.png)
 
-![Peeler Video tools wheel: planned actions](docs/assets/peeler/categories/video-tools.png) ![Peeler Video tools wheel, more planned actions](docs/assets/peeler/categories/video-tools-2.png)
+![Peeler Video tools wheel: Mute video available, remaining actions planned](docs/assets/peeler/categories/video-tools.png) ![Peeler Video tools wheel, more planned actions](docs/assets/peeler/categories/video-tools-2.png)
 
 **Tangerine actions:** Shift converts video among supported containers, exports GIF, or extracts MP3. Command, for one video: Compress, Metadata, Mute, Trim, Crop, Change Speed, Save Frames, Split, Redact. For a selection: Compress, Metadata, Mute, Join.
 
-**Peeler now:** Shift converts MP4, MOV, MKV, WebM, AVI, WMV, GIF, and audio extraction to MP3 when available. Left Alt opens **Mute video** for non-GIF video files.
+**Peeler now:** Shift converts MP4, MOV, MKV, WebM, AVI, WMV, GIF, and audio extraction to MP3 when available. Left Alt (Command on macOS) opens **Mute video** for non-GIF video files.
 
 **Peeler planned:** Compress, Metadata, Trim, Crop, Change Speed, Save Frames, Split, Join, and Redact. [Details](docs/TOOL_PARITY_PLAN.md#video)
 
@@ -108,7 +108,7 @@ Start dragging a file, tap the listed key, and drop it onto the wheel to stage t
 
 **Tangerine actions:** Shift converts among MP3, M4A, WAV, FLAC, OGG, Opus, AIFF, and WMA. Command, for one recording: Compress, Metadata, Normalize Volume, Visualize, Trim, Convert Channels, Bleep. For a selection: Compress, Metadata, Normalize Volume.
 
-**Peeler now:** Shift converts the supported audio formats. Left Alt opens **Normalize volume** to create a normalized copy.
+**Peeler now:** Shift converts the supported audio formats. Left Alt (Command on macOS) opens **Normalize volume** to create a normalized copy.
 
 **Peeler planned:** Compress, Metadata, Visualize, Trim, Channels, and Bleep. [Details](docs/TOOL_PARITY_PLAN.md#audio)
 
@@ -123,9 +123,9 @@ Start dragging a file, tap the listed key, and drop it onto the wheel to stage t
 
 **Tangerine actions:** Shift exports DOCX, Pages, PPTX, XLSX, JPG/PNG pages, EPUB, TXT, or Markdown. Command, for one PDF: Compress, Metadata, Split, Organize Pages. For a selection: Compress, Metadata, Split, Merge. The showcase also includes page-image export, text/Markdown extraction, Word/Pages/slides/spreadsheet exports, and EPUB creation.
 
-**Peeler now:** Shift exports text/Markdown, DOCX, EPUB, page images, and image-based PPTX. Selectable text is required; OCR and PDF page editing are not implemented.
+**Peeler now:** Shift exports text/Markdown, DOCX, EPUB, page images, and image-based PPTX. Left Alt (Command on macOS) opens **Split PDF**, which writes one PDF per page into a new folder. Selectable text is required; OCR and other page editing are not implemented.
 
-**Peeler planned:** Compress, Metadata, Split, Organize Pages, Merge, OCR, Extract Tables, and Redact. [Details](docs/TOOL_PARITY_PLAN.md#pdf)
+**Peeler planned:** Compress, Metadata, Organize Pages, Merge, OCR, Extract Tables, and Redact. [Details](docs/TOOL_PARITY_PLAN.md#pdf)
 
 </details>
 
@@ -185,7 +185,7 @@ Start dragging a file, tap the listed key, and drop it onto the wheel to stage t
 
 **Peeler now:** Shift exports EPUB reading-order text to TXT, Markdown, HTML, DOCX, or PDF. Book images/layout and DRM files are unsupported.
 
-**Peeler planned:** Metadata, Edit Cover, Organize Chapters, Extract Images, and Accessibility Check, alongside EPUB-to-Pages, PDF-to-EPUB, and layout/asset-preserving conversion. [Details](docs/TOOL_PARITY_PLAN.md#epub) · [Conversion gaps](docs/CONVERSION_TEST_RESULTS.md)
+**Peeler planned:** Metadata, Edit Cover, Organize Chapters, Extract Images, and Accessibility Check, alongside EPUB-to-Pages and layout/asset-preserving conversion. [Details](docs/TOOL_PARITY_PLAN.md#epub) · [Conversion gaps](docs/CONVERSION_TEST_RESULTS.md)
 
 </details>
 
@@ -213,7 +213,7 @@ Start dragging a file, tap the listed key, and drop it onto the wheel to stage t
 
 **Tangerine actions:** Shift converts archives to ZIP, TAR, or GZIP and imports RAR. Command extracts ZIP, TAR, GZIP, and RAR files beside the original.
 
-**Peeler now:** Shift converts ZIP, TAR, GZIP, and RAR input to supported archive outputs. Left Alt opens **Extract archive** for ZIP/TAR/GZIP/RAR; files are extracted to a separate numbered folder with archive safety limits.
+**Peeler now:** Shift converts ZIP, TAR, GZIP, and RAR input to supported archive outputs. Left Alt (Command on macOS) opens **Extract archive** for ZIP/TAR/GZIP/RAR; files are extracted to a separate numbered folder with archive safety limits.
 
 **Peeler planned:** Add destination choice and fuller cancellation coverage. Inspect Contents, Test Archive, Create Archive, and Encrypt Archive are future Peeler ideas. [Details](docs/TOOL_PARITY_PLAN.md#archives)
 

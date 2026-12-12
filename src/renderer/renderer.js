@@ -31,8 +31,8 @@ function render() {
   $('#destination').disabled = busy; $('#destination-reset').disabled = busy; $('#destination-reset').hidden = !outputDirectory;
   $('#count').textContent = `${rows.length} ${rows.length === 1 ? 'file' : 'files'}`;
   const ready = rows.filter(file => file.target && !file.output).length;
-  const failed = rows.filter(file => file.error).length;
-  $('#summary').textContent = busy ? 'Converting locally…' : rows.length ? [`${rows.filter(file => file.output).length} converted`, failed && `${failed} failed`, ready - failed && `${ready - failed} ready`].filter(Boolean).join(' · ') : 'No files selected';
+  const failed = rows.filter(file => file.error && !file.output).length, waiting = rows.filter(file => file.target && !file.output && !file.error).length;
+  $('#summary').textContent = busy ? 'Converting locally…' : rows.length ? [`${rows.filter(file => file.output).length} converted`, failed && `${failed} failed`, waiting && `${waiting} ready`].filter(Boolean).join(' · ') : 'No files selected';
   $('#convert').disabled = busy || !ready; $('#convert').textContent = busy ? 'Converting…' : 'Convert files';
   $('#clear').disabled = busy || !rows.length; $('#choose').disabled = busy;
   $('#cancel').hidden = !busy;
@@ -53,40 +53,40 @@ function openFormats(file) {
       if (!$('#format-dialog form').reportValidity()) return;
       active.target = target; active.operation = 'convert';
       if (active.category === 'Images') active.imageOptions = { width: $('#image-width').value ? Number($('#image-width').value) : undefined, height: $('#image-height').value ? Number($('#image-height').value) : undefined, quality: Number($('#image-quality').value), background: $('#image-background').value };
-      $('#format-dialog').close(); render();
+      active.error = null; $('#format-dialog').close(); render();
     };
     $('#format-wheel').append(button);
   }
   if (file.tools.includes('strip-metadata')) {
     const button = document.createElement('button'); button.type = 'button'; button.textContent = 'Remove metadata';
-    button.onclick = () => { active.operation = 'strip-metadata'; active.target = file.name.split('.').pop().toLowerCase(); $('#format-dialog').close(); render(); }; $('#format-wheel').append(button);
+    button.onclick = () => { active.operation = 'strip-metadata'; active.target = file.name.split('.').pop().toLowerCase(); active.error = null; $('#format-dialog').close(); render(); }; $('#format-wheel').append(button);
   }
   if (file.tools.includes('optimize-image')) {
     const button = document.createElement('button'); button.type = 'button'; button.textContent = 'Save image copy';
     button.onclick = () => {
       if (!$('#format-dialog form').reportValidity()) return;
       active.imageOptions = { width: $('#image-width').value ? Number($('#image-width').value) : undefined, height: $('#image-height').value ? Number($('#image-height').value) : undefined, quality: Number($('#image-quality').value), background: $('#image-background').value };
-      active.operation = 'optimize-image'; active.target = file.name.split('.').pop().toLowerCase(); $('#format-dialog').close(); render();
+      active.operation = 'optimize-image'; active.target = file.name.split('.').pop().toLowerCase(); active.error = null; $('#format-dialog').close(); render();
     }; $('#format-wheel').append(button);
   }
   if (file.tools.includes('extract-archive')) {
     const button = document.createElement('button'); button.type = 'button'; button.textContent = 'Extract archive';
-    button.onclick = () => { active.operation = 'extract-archive'; active.target = file.name.split('.').pop().toLowerCase(); $('#format-dialog').close(); render(); };
+    button.onclick = () => { active.operation = 'extract-archive'; active.target = file.name.split('.').pop().toLowerCase(); active.error = null; $('#format-dialog').close(); render(); };
     $('#format-wheel').append(button);
   }
   if (file.tools.includes('split-pdf')) {
     const button = document.createElement('button'); button.type = 'button'; button.textContent = 'Split PDF';
-    button.onclick = () => { active.operation = 'split-pdf'; active.target = 'pdf'; $('#format-dialog').close(); render(); };
+    button.onclick = () => { active.operation = 'split-pdf'; active.target = 'pdf'; active.error = null; $('#format-dialog').close(); render(); };
     $('#format-wheel').append(button);
   }
   if (file.tools.includes('mute-video')) {
     const button = document.createElement('button'); button.type = 'button'; button.textContent = 'Mute video';
-    button.onclick = () => { active.operation = 'mute-video'; active.target = file.name.split('.').pop().toLowerCase(); $('#format-dialog').close(); render(); };
+    button.onclick = () => { active.operation = 'mute-video'; active.target = file.name.split('.').pop().toLowerCase(); active.error = null; $('#format-dialog').close(); render(); };
     $('#format-wheel').append(button);
   }
   if (file.tools.includes('normalize-audio')) {
     const button = document.createElement('button'); button.type = 'button'; button.textContent = 'Normalize volume';
-    button.onclick = () => { active.operation = 'normalize-audio'; active.target = file.name.split('.').pop().toLowerCase(); $('#format-dialog').close(); render(); };
+    button.onclick = () => { active.operation = 'normalize-audio'; active.target = file.name.split('.').pop().toLowerCase(); active.error = null; $('#format-dialog').close(); render(); };
     $('#format-wheel').append(button);
   }
   if (file.tools.includes('crop-image')) {
@@ -98,7 +98,7 @@ function openFormats(file) {
         if (!$('#format-dialog form').reportValidity()) return;
         active.operation = 'crop-image'; active.target = file.name.split('.').pop().toLowerCase();
         active.imageOptions = { crop: { left: Number($('#crop-left').value), top: Number($('#crop-top').value), width: Number($('#crop-width').value), height: Number($('#crop-height').value) } };
-        $('#format-dialog').close(); render();
+        active.error = null; $('#format-dialog').close(); render();
       };
       $('#format-wheel').append(apply);
     };
