@@ -92,7 +92,7 @@ function openFormats(file) {
   if (file.tools.includes('crop-image')) {
     const button = document.createElement('button'); button.type = 'button'; button.textContent = 'Crop image';
     button.onclick = () => {
-      $('#image-options').hidden = true; $('#crop-options').hidden = false; $('#crop-options').disabled = false; $('#format-wheel').replaceChildren();
+      $('#image-options').hidden = true; $('#image-options').disabled = true; $('#crop-options').hidden = false; $('#crop-options').disabled = false; $('#format-wheel').replaceChildren();
       const apply = document.createElement('button'); apply.type = 'button'; apply.textContent = 'Save cropped copy';
       apply.onclick = () => {
         if (!$('#format-dialog form').reportValidity()) return;
@@ -106,7 +106,7 @@ function openFormats(file) {
   }
   $('#format-dialog').showModal();
 }
-function ingest(result) { if ('outputDirectory' in result) outputDirectory = result.outputDirectory; for (const file of result.files) if (!rows.some(row => row.id === file.id)) rows.push({ ...file, target: file.targets[0] }); message(result.errors.join('\n')); render(); if (result.configureId) { const file = rows.find(row => row.id === result.configureId); if (file?.targets.length && !$('#format-dialog').open) openFormats(file); } }
+function ingest(result) { if ('outputDirectory' in result) outputDirectory = result.outputDirectory; for (const file of result.files) if (!rows.some(row => row.id === file.id)) rows.push({ ...file, target: file.targets[0] }); message(result.errors.join('\n')); render(); if (result.configureId) { const file = rows.find(row => row.id === result.configureId); if (file?.targets.length && !$('#format-dialog').open) { openFormats(file); if (result.configureTool === 'crop-image') [...$('#format-wheel').children].find(button => button.textContent === 'Crop image')?.click(); } } }
 async function choose() { if (busy) return; if (!bridge) { message('Open Peeler with npm start to choose and convert local files.'); return; } try { ingest(await bridge.choose()); } catch (error) { message(error.message); } }
 $('#choose').onclick = choose;
 for (const [id, reset] of [['destination', false], ['destination-reset', true]]) $(`#${id}`).onclick = async () => { if (!bridge) return; try { outputDirectory = await bridge.destination(reset); render(); } catch (error) { message(error.message); } };

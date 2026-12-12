@@ -360,3 +360,14 @@ test('restarting after a host crash recovers the abandoned Office job', async ({
     expect(await fs.readFile(input)).toEqual(original); expect((await fs.readdir(directory)).sort()).toEqual(['jobs', 'source.pptx']);
   } finally { if (restarted) await restarted.close(); await app.close().catch(() => {}); await fs.rm(directory, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); }
 });
+test('choosing Crop image on the drag wheel opens the crop form', async ({}, testInfo) => {
+  const env = { ...process.env, PEELER_SHOW_WINDOW: '1', PEELER_DISABLE_HOOK: '1' }; delete env.ELECTRON_RUN_AS_NODE;
+  const app = await launchApp(env, testInfo);
+  try {
+    const page = await app.firstWindow(); await page.waitForLoadState();
+    // What main sends after the wheel's configure(paths, 'crop-image') imports one image.
+    await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().forEach(w => w.webContents.send('files:added', { files: [{ id: 'wheel', name: 'q.png', bytes: 10, category: 'Images', targets: ['png', 'jpg'], tools: ['optimize-image', 'crop-image'] }], errors: [], configureId: 'wheel', configureTool: 'crop-image' })));
+    await expect(page.getByRole('button', { name: 'Save cropped copy' })).toBeVisible();
+    await expect(page.locator('#image-options')).toBeHidden();
+  } finally { await app.close(); }
+});

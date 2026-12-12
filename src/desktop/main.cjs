@@ -81,11 +81,11 @@ async function start() {
   handle('files:convert', runBatch);
   handle('files:reveal', file => { if (!outputs.has(file)) throw new Error('Unknown output.'); shell.showItemInFolder(file); });
   handle('app:quit', () => { setImmediate(() => app.quit()); return true; });
-  background = await createBackground({ showConverter, configure: async paths => {
+  background = await createBackground({ showConverter, configure: async (paths, tool) => {
     if (busy) throw new Error('Wait for the active batch to finish before adding options.');
     const imported = await importFiles(paths), targetWindow = showConverter();
     if (targetWindow.webContents.isLoadingMainFrame()) await new Promise(resolve => targetWindow.webContents.once('did-finish-load', resolve));
-    send('files:added', { ...imported, configureId: imported.files.length === 1 ? imported.files[0].id : undefined });
+    send('files:added', { ...imported, configureId: imported.files.length === 1 ? imported.files[0].id : undefined, configureTool: tool });
   }, cancel: () => batchController?.abort(), quit: () => app.quit(), submit: async (paths, action) => {
     try {
       if (busy) throw new Error('A conversion batch is already running. Wait or cancel it from the tray menu.');
